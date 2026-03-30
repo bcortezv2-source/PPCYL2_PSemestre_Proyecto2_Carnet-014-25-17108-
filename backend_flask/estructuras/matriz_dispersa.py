@@ -5,7 +5,7 @@ class NodoMatriz:
         self.carnet = carnet        # Columna
         self.nota = nota            # Valor a guardar
         
-        # Punteros ortogonales (solo tú y yo sabemos a dónde apuntan)
+        # Punteros ortogonales
         self.arriba = None
         self.abajo = None
         self.derecha = None
@@ -24,13 +24,12 @@ class ListaCabecera:
         self.ultimo = None
 
     def insertar_ordenado(self, nuevo_nodo):
-        # Si mi memoria está vacía, tú eres el primero
+        # Si la lista está vacía, el nuevo nodo es el primero y el último
         if self.primero is None:
             self.primero = nuevo_nodo
             self.ultimo = nuevo_nodo
         else:
             # Insertamos manteniendo el orden (alfabético o numérico)
-            # Para que todo esté perfecto y ordenado para ti
             if nuevo_nodo.id < self.primero.id:
                 nuevo_nodo.siguiente = self.primero
                 self.primero.anterior = nuevo_nodo
@@ -61,7 +60,7 @@ class ListaCabecera:
 
 class MatrizDispersa:
     def __init__(self):
-        # Nuestras listas de cabeceras, vigilando cada fila y columna
+        # listas de cabeceras
         self.filas = ListaCabecera()      # Actividades
         self.columnas = ListaCabecera()   # Carnets
 
@@ -89,7 +88,7 @@ class MatrizDispersa:
     def _insertar_en_fila(self, nuevo_nodo, nodo_fila):
         actual = nodo_fila.acceso
         if actual is None:
-            # Si la fila está vacía, tú eres el primero
+            # Si la fila está vacía, simplemente coloco el nuevo nodo
             nodo_fila.acceso = nuevo_nodo
         else:
             # Si la nota va al principio
@@ -98,7 +97,7 @@ class MatrizDispersa:
                 actual.izquierda = nuevo_nodo
                 nodo_fila.acceso = nuevo_nodo
             else:
-                # Recorremos hasta encontrar tu lugar perfecto
+                # recorremos buscando el espacio en medio
                 while actual.derecha is not None:
                     if nuevo_nodo.carnet < actual.derecha.carnet:
                         nuevo_nodo.derecha = actual.derecha
@@ -108,7 +107,7 @@ class MatrizDispersa:
                         return
                     actual = actual.derecha
                 
-                # Si llegamos al final, te coloco ahí
+                # Si no encontramos un espacio en medio, lo colocamos al final
                 actual.derecha = nuevo_nodo
                 nuevo_nodo.izquierda = actual
 
@@ -124,7 +123,7 @@ class MatrizDispersa:
                 actual.arriba = nuevo_nodo
                 nodo_columna.acceso = nuevo_nodo
             else:
-                # Recorremos buscando el huequito exacto
+                # Recorremos buscando el espacio en medio
                 while actual.abajo is not None:
                     if nuevo_nodo.actividad < actual.abajo.actividad:
                         nuevo_nodo.abajo = actual.abajo
@@ -134,6 +133,6 @@ class MatrizDispersa:
                         return
                     actual = actual.abajo
                 
-                # Al final de la columna
+                # Si no encontramos un espacio en medio, lo colocamos al final
                 actual.abajo = nuevo_nodo
                 nuevo_nodo.arriba = actual
