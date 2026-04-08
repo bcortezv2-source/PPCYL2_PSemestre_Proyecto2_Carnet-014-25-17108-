@@ -1,0 +1,44 @@
+digraph MatrizDispersa {
+  node [shape=box, style=filled, fillcolor="#fce4ec", color="#d81b60", fontcolor="#880e4f", fontname="Arial", width=1.5];
+  edge [color="#f06292"];
+  rankdir=TB;
+
+  Raiz [label="AcadNet", fillcolor="#d81b60", fontcolor="white"];
+
+  // --- Columnas (Carnets) ---
+  C_2024001 [label="Carnet:\n2024001", group=1];
+  C_2024002 [label="Carnet:\n2024002", group=2];
+  { rank=same; Raiz; C_2024001; C_2024002; }
+  Raiz -> C_2024001;
+  C_2024001 -> C_2024002 [dir=both];
+
+  // --- Filas (Actividades) ---
+  F_Examen_Corto [label="Examen Corto", group=0];
+  F_Proyecto_Final [label="Proyecto Final", group=0];
+  F_Tarea_1 [label="Tarea 1", group=0];
+  Raiz -> F_Examen_Corto;
+  F_Examen_Corto -> F_Proyecto_Final [dir=both];
+  F_Proyecto_Final -> F_Tarea_1 [dir=both];
+
+  // --- Nodos de Datos (Notas) ---
+  { rank=same; F_Examen_Corto; N_Examen_Corto_2024001; }
+  N_Examen_Corto_2024001 [label="Nota:\n75", group=1];
+  F_Examen_Corto -> N_Examen_Corto_2024001;
+  { rank=same; F_Proyecto_Final; N_Proyecto_Final_2024001; N_Proyecto_Final_2024002; }
+  N_Proyecto_Final_2024001 [label="Nota:\n100", group=1];
+  N_Proyecto_Final_2024002 [label="Nota:\n95", group=2];
+  F_Proyecto_Final -> N_Proyecto_Final_2024001;
+  N_Proyecto_Final_2024001 -> N_Proyecto_Final_2024002 [dir=both];
+  { rank=same; F_Tarea_1; N_Tarea_1_2024001; N_Tarea_1_2024002; }
+  N_Tarea_1_2024001 [label="Nota:\n85", group=1];
+  N_Tarea_1_2024002 [label="Nota:\n90", group=2];
+  F_Tarea_1 -> N_Tarea_1_2024001;
+  N_Tarea_1_2024001 -> N_Tarea_1_2024002 [dir=both];
+
+  // --- Enlaces Verticales ---
+  C_2024001 -> N_Examen_Corto_2024001;
+  N_Examen_Corto_2024001 -> N_Proyecto_Final_2024001 [dir=both];
+  N_Proyecto_Final_2024001 -> N_Tarea_1_2024001 [dir=both];
+  C_2024002 -> N_Proyecto_Final_2024002;
+  N_Proyecto_Final_2024002 -> N_Tarea_1_2024002 [dir=both];
+}

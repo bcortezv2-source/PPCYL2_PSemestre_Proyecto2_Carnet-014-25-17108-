@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuracion><cursos><curso codigo="0771">Introduccion a la programacion</curso><curso codigo="0772">Estructuras de Datos</curso></cursos><tutores><tutor registro_personal="1001" contrasenia="tutor123">Carlos Arias</tutor><tutor registro_personal="1002" contrasenia="tutor456">Ana Martinez</tutor></tutores><estudiantes><estudiante carnet="2024001" contrasenia="est123">William Guala</estudiante><estudiante carnet="2024002" contrasenia="est456">Luis Perez</estudiante></estudiantes></configuracion>

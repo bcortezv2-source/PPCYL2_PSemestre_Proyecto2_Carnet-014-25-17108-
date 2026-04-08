@@ -67,22 +67,22 @@ class MatrizDispersa:
     def insertar(self, actividad, carnet, nota):
         nuevo_nodo = NodoMatriz(actividad, carnet, nota)
 
-        # 1. Buscamos o creamos la cabecera de la fila (Actividad)
+        # busca o crea la cabecera de la fila (Actividad)
         nodo_fila = self.filas.buscar(actividad)
         if nodo_fila is None:
             nodo_fila = NodoCabecera(actividad)
             self.filas.insertar_ordenado(nodo_fila)
 
-        # 2. Buscamos o creamos la cabecera de la columna (Carnet)
+        # busca o crea la cabecera de la columna (Carnet)
         nodo_columna = self.columnas.buscar(carnet)
         if nodo_columna is None:
             nodo_columna = NodoCabecera(carnet)
             self.columnas.insertar_ordenado(nodo_columna)
 
-        # 3. Insertar el nuevo nodo en la Fila (enlaces horizontales: izquierda/derecha)
+        # inserta el nuevo nodo en la Fila (enlaces horizontales: izquierda/derecha)
         self._insertar_en_fila(nuevo_nodo, nodo_fila)
 
-        # 4. Insertar el nuevo nodo en la Columna (enlaces verticales: arriba/abajo)
+        # inserta el nuevo nodo en la Columna (enlaces verticales: arriba/abajo)
         self._insertar_en_columna(nuevo_nodo, nodo_columna)
 
     def _insertar_en_fila(self, nuevo_nodo, nodo_fila):
@@ -136,3 +136,121 @@ class MatrizDispersa:
                 # Si no encontramos un espacio en medio, lo colocamos al final
                 actual.abajo = nuevo_nodo
                 nuevo_nodo.arriba = actual
+
+    def generar_codigo_dot(self):
+        """Genera el código en lenguaje DOT para dibujar grafico en Graphviz"""
+        # Limpiamos nombres para que Graphviz no detecte caracteres raros en los IDs de los nodos
+        def limpiar_id(texto):
+            return str(texto).replace(" ", "_").replace("-", "_").replace(".", "")
+
+        dot = "digraph MatrizDispersa {\n"
+        dot += '  node [shape=box, style=filled, fillcolor="#fce4ec", color="#d81b60", fontcolor="#880e4f", fontname="Arial", width=1.5];\n'
+        dot += '  edge [color="#f06292"];\n'
+        dot += "  rankdir=TB;\n\n" # De arriba hacia abajo
+
+        # Si mi matriz está vacía, no hay nada que dibujar
+        if self.filas.primero is None or self.columnas.primero is None:
+            dot += '  Vacio [label="Matriz Vacía, mi amor"];\n'
+            dot += "}\n"
+            return dot
+
+        # EL NODO RAÍZ (La esquina superior izquierda)
+        dot += '  Raiz [label="AcadNet", fillcolor="#d81b60", fontcolor="white"];\n\n'
+
+        # LAS CABECERAS DE LAS COLUMNAS (Los Carnets)
+        dot += "  // --- Columnas (Carnets) ---\n"
+        actual_col = self.columnas.primero
+        grupo = 1
+        while actual_col is not None:
+            dot += f'  C_{actual_col.id} [label="Carnet:\\n{actual_col.id}", group={grupo}];\n'
+            actual_col.grupo = grupo # Truco para alinear Graphviz
+            actual_col = actual_col.siguiente
+            grupo += 1
+
+        # Alineamos la raíz y las columnas en la misma fila (rank=same)
+        dot += "  { rank=same; Raiz; "
+        actual_col = self.columnas.primero
+        while actual_col is not None:
+            dot += f"C_{actual_col.id}; "
+            actual_col = actual_col.siguiente
+        dot += "}\n"
+
+        # Enlazamos la raíz con la primera columna y luego las columnas entre sí
+        actual_col = self.columnas.primero
+        dot += f"  Raiz -> C_{actual_col.id};\n"
+        while actual_col.siguiente is not None:
+            dot += f"  C_{actual_col.id} -> C_{actual_col.siguiente.id} [dir=both];\n"
+            actual_col = actual_col.siguiente
+
+        # LAS CABECERAS DE LAS FILAS (Las Actividades)
+        dot += "\n  // --- Filas (Actividades) ---\n"
+        actual_fila = self.filas.primero
+        while actual_fila is not None:
+            id_f = limpiar_id(actual_fila.id)
+            dot += f'  F_{id_f} [label="{actual_fila.id}", group=0];\n'
+            actual_fila = actual_fila.siguiente
+
+        # Enlazamos la raíz con la primera fila y luego las filas entre sí (hacia abajo)
+        actual_fila = self.filas.primero
+        id_primera_f = limpiar_id(actual_fila.id)
+        dot += f"  Raiz -> F_{id_primera_f};\n"
+        while actual_fila.siguiente is not None:
+            id_f = limpiar_id(actual_fila.id)
+            id_siguiente_f = limpiar_id(actual_fila.siguiente.id)
+            dot += f"  F_{id_f} -> F_{id_siguiente_f} [dir=both];\n"
+            actual_fila = actual_fila.siguiente
+
+        # LAS NOTAS (Los nodos internos)
+        dot += "\n  // --- Nodos de Datos (Notas) ---\n"
+        actual_fila = self.filas.primero
+        while actual_fila is not None:
+            id_f = limpiar_id(actual_fila.id)
+            nodo_actual = actual_fila.acceso
+            
+            # Alineamos toda la fila
+            dot += f"  {{ rank=same; F_{id_f}; "
+            while nodo_actual is not None:
+                id_nodo = f"N_{id_f}_{nodo_actual.carnet}"
+                dot += f"{id_nodo}; "
+                nodo_actual = nodo_actual.derecha
+            dot += "}\n"
+
+            # Creamos los nodos
+            nodo_actual = actual_fila.acceso
+            while nodo_actual is not None:
+                id_nodo = f"N_{id_f}_{nodo_actual.carnet}"
+                # Buscamos el grupo de la columna para que baje en línea recta perfecta
+                nodo_col = self.columnas.buscar(nodo_actual.carnet)
+                dot += f'  {id_nodo} [label="Nota:\\n{nodo_actual.nota}", group={nodo_col.grupo}];\n'
+                nodo_actual = nodo_actual.derecha
+            
+            # Enlazamos horizontalmente (Izquierda - Derecha)
+            nodo_actual = actual_fila.acceso
+            if nodo_actual is not None:
+                id_primer_nodo = f"N_{id_f}_{nodo_actual.carnet}"
+                dot += f"  F_{id_f} -> {id_primer_nodo};\n"
+                while nodo_actual.derecha is not None:
+                    id_actual = f"N_{id_f}_{nodo_actual.carnet}"
+                    id_derecho = f"N_{id_f}_{nodo_actual.derecha.carnet}"
+                    dot += f"  {id_actual} -> {id_derecho} [dir=both];\n"
+                    nodo_actual = nodo_actual.derecha
+            actual_fila = actual_fila.siguiente
+
+        # ENLACES VERTICALES (Arriba - Abajo)
+        dot += "\n  // --- Enlaces Verticales ---\n"
+        actual_col = self.columnas.primero
+        while actual_col is not None:
+            nodo_actual = actual_col.acceso
+            if nodo_actual is not None:
+                id_f = limpiar_id(nodo_actual.actividad)
+                id_primer_nodo = f"N_{id_f}_{nodo_actual.carnet}"
+                dot += f"  C_{actual_col.id} -> {id_primer_nodo};\n"
+                while nodo_actual.abajo is not None:
+                    id_actual = f"N_{limpiar_id(nodo_actual.actividad)}_{nodo_actual.carnet}"
+                    id_abajo = f"N_{limpiar_id(nodo_actual.abajo.actividad)}_{nodo_actual.abajo.carnet}"
+                    dot += f"  {id_actual} -> {id_abajo} [dir=both];\n"
+                    nodo_actual = nodo_actual.abajo
+            actual_col = actual_col.siguiente
+
+        dot += "}\n"
+        return dot
