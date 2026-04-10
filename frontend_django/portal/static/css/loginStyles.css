@@ -1,0 +1,144 @@
+@import url("variables.css");
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", san-serif;
+}
+
+body {
+    background-color: var(--colorAmarillo);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-box {
+    background-color: var(--colorWhite);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 7px 7px 2px;
+    text-align: center;
+    border: 2px solid black;
+    width: 300px;
+}
+
+h2 {
+    color: black;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+p {
+    color: var(--colorGray);
+    margin-bottom: 20px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid;
+    border-radius: 6px;
+    box-sizing: border-box;
+    outline: none;
+    transition: outline-color 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--colorAzul);
+    box-shadow: 0 0 8px rgba(70, 153, 241, 0.5);
+}
+
+button {
+    background-color: var(--colorVerde);
+    color: white;
+    border: 1px solid black;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #c2185b;
+    transform: scale(1.05);
+}
+
+.error {
+    color: #d32f2f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.password-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 0;
+
+    i {
+        cursor: pointer;
+        color: var(--gris);
+        transition: color 0.2s;
+        font-size: 19px;
+        padding: 10px;
+        border: 1px solid black;
+        border-left: none;
+        border-radius: 0 6px 6px 0;
+    }
+
+    input {
+        margin: 0;
+        border-right: none;
+        border-radius: 6px 0 0 6px;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes desaparecer {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.9);
+    }
+}
+
+@keyframes escribir {
+
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
+
+}

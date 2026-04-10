@@ -11,32 +11,26 @@ digraph MatrizDispersa {
   Raiz -> C_2024001;
 
   // --- Filas (Actividades) ---
-  F_Primer_Parcial [label="Primer Parcial", group=0];
   F_Tarea_1 [label="Tarea 1", group=0];
   F_Tarea_2 [label="Tarea 2", group=0];
-  F_Tarea_de_Grafos [label="Tarea de Grafos", group=0];
-  Raiz -> F_Primer_Parcial;
-  F_Primer_Parcial -> F_Tarea_1 [dir=both];
+  Raiz -> F_Tarea_1;
   F_Tarea_1 -> F_Tarea_2 [dir=both];
-  F_Tarea_2 -> F_Tarea_de_Grafos [dir=both];
 
   // --- Nodos de Datos (Notas) ---
-  { rank=same; F_Primer_Parcial; N_Primer_Parcial_2024001; }
-  N_Primer_Parcial_2024001 [label="Nota:\n88", group=1];
-  F_Primer_Parcial -> N_Primer_Parcial_2024001;
-  { rank=same; F_Tarea_1; N_Tarea_1_2024001; }
+  { rank=same; F_Tarea_1; N_Tarea_1_2024001; N_Tarea_1_2024001; }
+  N_Tarea_1_2024001 [label="Nota:\n85", group=1];
   N_Tarea_1_2024001 [label="Nota:\n85", group=1];
   F_Tarea_1 -> N_Tarea_1_2024001;
-  { rank=same; F_Tarea_2; N_Tarea_2_2024001; }
+  N_Tarea_1_2024001 -> N_Tarea_1_2024001 [dir=both];
+  { rank=same; F_Tarea_2; N_Tarea_2_2024001; N_Tarea_2_2024001; }
   N_Tarea_2_2024001 [label="Nota:\n100", group=1];
+  N_Tarea_2_2024001 [label="Nota:\n60", group=1];
   F_Tarea_2 -> N_Tarea_2_2024001;
-  { rank=same; F_Tarea_de_Grafos; N_Tarea_de_Grafos_2024001; }
-  N_Tarea_de_Grafos_2024001 [label="Nota:\n95", group=1];
-  F_Tarea_de_Grafos -> N_Tarea_de_Grafos_2024001;
+  N_Tarea_2_2024001 -> N_Tarea_2_2024001 [dir=both];
 
   // --- Enlaces Verticales ---
-  C_2024001 -> N_Primer_Parcial_2024001;
-  N_Primer_Parcial_2024001 -> N_Tarea_1_2024001 [dir=both];
+  C_2024001 -> N_Tarea_1_2024001;
+  N_Tarea_1_2024001 -> N_Tarea_1_2024001 [dir=both];
   N_Tarea_1_2024001 -> N_Tarea_2_2024001 [dir=both];
-  N_Tarea_2_2024001 -> N_Tarea_de_Grafos_2024001 [dir=both];
+  N_Tarea_2_2024001 -> N_Tarea_2_2024001 [dir=both];
 }

@@ -1,0 +1,189 @@
+@import url("variables.css");
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: var(--colorGrey);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background-color: var(--colorWhite);
+    border-right: 2px solid var(--colorVerde);
+    padding: 20px;
+    box-shadow: var(--sombra) rgba(0,0,0,0.05);
+}
+
+.sidebar-icon svg {
+    width: 80px;
+    height: 80px;
+    fill: var(--colorVerde);
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.sidebar h3 {
+    color: var(--colorVerde);
+    text-align: center;
+    border-bottom: 1px solid var(--colorGray500);
+    padding-bottom: 10px;
+}
+
+/* LINKS */
+.sidebar a {
+    display: block;
+    padding: 12px;
+    color: var(--colorGray950);
+    text-decoration: none;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--colorVerde);
+    color: var(--colorWhite);
+    border-color: var(--colorVerde);
+}
+
+a.btnCerrarSesion {
+    margin-top: 80px;
+    color: white;
+    background-color: var(--colorRojo);
+}
+
+a.btnCerrarSesion:hover {
+    background-color: var(--colorWhite);
+    color: var(--colorRojo);
+    border-color: var(--colorRojo);
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+h1, h2 {
+    color: var(--colorVerde);
+}
+
+/* CARDS */
+.box {
+    background: var(--colorWhite);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--sombra) rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--colorGray500);
+}
+
+th {
+    background-color: var(--colorVerde);
+    color: var(--colorWhite);
+}
+
+tr:hover {
+    background-color: var(--colorGrey);
+}
+
+/* TEXTAREA */
+textarea {
+    margin-top: 10px;
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    border: 1px solid var(--colorGray500);
+    border-radius: 6px;
+    font-family: monospace;
+    margin-bottom: 15px;
+    resize: vertical;
+}
+
+/* SELECT */
+select {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid var(--colorVerde);
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: var(--colorWhite);
+    color: var(--colorGray950);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* BOTONES */
+button {
+    background-color: var(--colorVerde);
+    color: var(--colorWhite);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: hsl(145, 60%, 35%);
+}
+
+/* MENSAJES */
+.msg-success {
+    color: var(--colorVerde);
+    background-color: hsl(145, 60%, 92%);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.msg-error {
+    color: var(--colorRojo);
+    background-color: hsl(0, 75%, 92%);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+/* VACÍO */
+.vacio-msg {
+    text-align: center;
+    color: var(--colorGray500);
+    font-style: italic;
+    padding: 20px;
+}
+
+/* EXTRA UX */
+.box:hover {
+    transition: 0.2s;
+}
