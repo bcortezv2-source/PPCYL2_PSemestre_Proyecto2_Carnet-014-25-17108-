@@ -3,11 +3,15 @@ import requests
 import xmltodict
 import json
 
-# URL base del servidor Flask
+# URL para comunicación interna entre contenedores (Docker)
 FLASK_URL = 'http://backend-api:5000'
 
+# URL para que el NAVEGADOR del usuario encuentre las imágenes en AWS
+# Cambia esta IP si alguna vez reinicias la instancia y AWS te da una nueva
+PUBLIC_URL = 'http://18.222.231.151:5000'
+
 def login_view(request):
-    """Maneja el acceso al sistema y redirección por roles."""
+    # ... (tu código de login se mantiene igual)
     error = ""
     if request.method == 'POST':
         usuario = request.POST.get('usuario')
@@ -30,12 +34,10 @@ def login_view(request):
     return render(request, 'portal/login.html', {'error': error})
 
 def logout_view(request):
-    """Limpia la sesión y sale del sistema."""
     request.session.flush()
     return redirect('login')
 
 def admin_dashboard(request):
-    """Panel de Administración: Carga masiva, listado de usuarios y reporte general."""
     if request.session.get('rol') != 'administrador': return redirect('login')
 
     xml_salida = ""
@@ -53,7 +55,10 @@ def admin_dashboard(request):
             if res_c.status_code == 200: reporte_cursos = res_c.json().get('cursos_asignados', [])
         elif tab == 'reportes':
             res_r = requests.get(f'{FLASK_URL}/reporte_admin_general')
-            if res_r.status_code == 200: reporte_url = res_r.json().get('url')
+            if res_r.status_code == 200: 
+                # TRADUCCIÓN DE URL: Reemplazamos el host interno por el público de AWS
+                url_interna = res_r.json().get('url', '')
+                reporte_url = url_interna.replace('http://backend-api:5000', PUBLIC_URL)
     except Exception as e:
         xml_salida = f"Error de comunicación: {str(e)}"
 
@@ -73,13 +78,10 @@ def admin_dashboard(request):
     })
 
 def tutor_dashboard(request):
-    """Panel de Tutor: Gestión de notas, horarios y reporte por materia."""
     if request.session.get('rol') != 'tutor': return redirect('login')
     usuario = request.session.get('usuario')
-    
-#    Inicializacion de variables para evitar errores de referencia antes de asignarles valores reales
     mensaje, reporte_url = "", ""
-    datos_graficas_json = "{}"  #inicializa como string JSON vacío para evitar errores en la plantilla
+    datos_graficas_json = "{}"
     errores_validacion = []
     horarios, cursos_asignados = [], []
     tab = request.GET.get('tab', 'carga')
@@ -93,7 +95,10 @@ def tutor_dashboard(request):
             if res_c.status_code == 200: cursos_asignados = res_c.json().get('cursos', [])
         elif tab == 'reportes':
             res_r = requests.get(f'{FLASK_URL}/reporte_tutor_materia/{usuario}')
-            if res_r.status_code == 200: reporte_url = res_r.json().get('url')
+            if res_r.status_code == 200: 
+                # TRADUCCIÓN DE URL
+                url_interna = res_r.json().get('url', '')
+                reporte_url = url_interna.replace('http://backend-api:5000', PUBLIC_URL)
             
             res_g = requests.get(f'{FLASK_URL}/datos_graficas_tutor/{usuario}')
             if res_g.status_code == 200: 
@@ -121,7 +126,6 @@ def tutor_dashboard(request):
     })
 
 def estudiante_dashboard(request):
-    """Panel de Estudiante: Consulta de notas (matriz) y horarios personales."""
     if request.session.get('rol') != 'estudiante': return redirect('login')
     usuario = request.session.get('usuario')
     notas_agrupadas = {}
@@ -135,12 +139,9 @@ def estudiante_dashboard(request):
             if res_n.status_code == 200: 
                 for n in res_n.json().get('notas', []):
                     curso = n.get('curso', 'Materia sin asignar')
-                    # Convertimos el valor a número para poder sumarlo
                     valor = float(n.get('valor', 0)) 
-                    
                     if curso not in notas_agrupadas: 
                         notas_agrupadas[curso] = {'actividades': [], 'total': 0}
-                        
                     notas_agrupadas[curso]['actividades'].append(n)
                     notas_agrupadas[curso]['total'] += valor
         elif tab == 'horarios':
@@ -148,7 +149,10 @@ def estudiante_dashboard(request):
             if res_h.status_code == 200: horarios = res_h.json().get('horarios', [])
         elif tab == 'reportes':
             res_r = requests.get(f'{FLASK_URL}/reporte_estudiante_notas/{usuario}')
-            if res_r.status_code == 200: reporte_url = res_r.json().get('url')
+            if res_r.status_code == 200: 
+                # TRADUCCIÓN DE URL
+                url_interna = res_r.json().get('url', '')
+                reporte_url = url_interna.replace('http://backend-api:5000', PUBLIC_URL)
     except Exception as e:
         error = f"Error al conectar con la bóveda: {str(e)}"
 

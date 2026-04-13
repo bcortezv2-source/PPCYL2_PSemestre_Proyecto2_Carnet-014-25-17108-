@@ -5,6 +5,7 @@ import re
 import os
 import time
 from estructuras.matriz_dispersa import MatrizDispersa
+from flask import send_from_directory
 
 app = Flask(__name__)
 CORS(app)
@@ -23,6 +24,11 @@ class Pila:
     def push(self, item): self.items.append(item)
     def pop(self): return self.items.pop() if not self.is_empty() else None
     def is_empty(self): return len(self.items) == 0
+
+@app.route('/registros/<path:filename>')
+def servir_archivos(filename):
+    # Esto permite que el navegador descargue la imagen desde AWS:5000/registros/...
+    return send_from_directory('registros', filename)
 
 def guardar_matriz_en_boveda():
     try:
