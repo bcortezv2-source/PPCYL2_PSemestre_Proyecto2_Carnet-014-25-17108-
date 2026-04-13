@@ -16,6 +16,7 @@
         <a href="?tab=usuarios" class="{% if tab == 'usuarios' %}active{% endif %}">Ver Usuarios</a>
         <a href="?tab=cursos" class="{% if tab == 'cursos' %}active{% endif %}">Cursos y Asignaciones</a>
         <a href="?tab=reportes" class="{% if tab == 'reportes' %}active{% endif %}">Reporte Visual</a>
+        <a href="?tab=Info" class="{% if tab == 'Info' %}active{% endif %}">Información del Sistema</a>
         <a href="{% url 'logout' %}" class="btnCerrarSesion">Cerrar Sesión</a>
     </div>
     
@@ -111,6 +112,23 @@
             {% else %}
                 <p class="vacio-msg">No hay datos suficientes para generar el grafo.</p>
             {% endif %}
+        </div>
+
+        {% elif tab == 'Info' %}
+        <div class="box">
+            <h2>Información del Sistema</h2>
+            <p style="margin-top: 10px;"><strong>Versión de AcadNet:</strong> 2.0.1 </p>
+            <p style="margin-top: 10px;"><strong>Fecha de Última Actualización:</strong> Domingo 12 de abril de 2026</p>
+            <p style="margin-top: 10px;"><strong>Estado del Sistema:</strong> Completo</p>
+            <P style="margin-top: 10px;"><STRong>INTEGRANTES</STRong></P>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li style="margin-top: 10px;">Brayan Alexander Alfonso Cortez Vicente     <b>014-25-17108</b></li>
+                <li style="margin-top: 10px;">Antonhy Bladimir Rodriguez Caceres          <b>014-25-27</b></li>
+                <li style="margin-top: 10px;">Kevin Alexander Lopez Escobar               <b>014-25-8237</b></li>
+                <li style="margin-top: 10px;">Erwin Alexander Acajabon Gomez              <b>014-25-6753</b></li>
+            </ul>
+            
+            <p style="margin-top: 10px;"><strong>Link al Repositorio:</strong> <a href="https://github.com/BrandonJr20/PPCYL2_PSemestre_Proyecto2_Carnet.git" target="_blank">https://github.com/BrandonJr20/PPCYL2_PSemestre_Proyecto2_Carnet.git</a></p>
         </div>
         {% endif %}
     </div>

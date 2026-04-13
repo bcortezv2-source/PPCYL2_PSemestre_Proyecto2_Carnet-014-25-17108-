@@ -1,0 +1,24 @@
+# Usa una versión ligera de Python
+FROM python:3.10-slim
+
+# Crea la carpeta de trabajo
+WORKDIR /app
+
+# Copia los requerimientos y los instala
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Instala Graphviz en el sistema operativo Linux del contenedor
+RUN apt-get update && apt-get install -y graphviz && rm -rf /var/lib/apt/lists/*
+
+# Copia todo el código de tu backend
+COPY . .
+
+# Crea la carpeta de registros para evitar errores
+RUN mkdir -p registros
+
+# Expone el puerto 5000
+EXPOSE 5000
+
+# Comando para ejecutar la API en producción usando Gunicorn
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]

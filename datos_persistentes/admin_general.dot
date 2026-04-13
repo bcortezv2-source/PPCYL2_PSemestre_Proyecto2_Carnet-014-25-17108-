@@ -1,0 +1,32 @@
+digraph G {
+  rankdir=TB;
+  node [shape=none, margin=0, fontname="Montserrat, Arial"];
+  "mosaico" [label=<<TABLE BORDER="0" CELLSPACING="20" CELLPADDING="0"><TR><TD VALIGN="TOP"><TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#ced4da"><TR><TD COLSPAN="2" BGCOLOR="#0d6efd"><FONT COLOR="#ffffff"><B>CURSO: Introduccion a la programacion y computacion 2 (0771)</B></FONT></TD></TR><TR><TD BGCOLOR="#f8f9fa"><B><FONT COLOR="#212529">Catedráticos</FONT></B></TD><TD BGCOLOR="#f8f9fa"><B><FONT COLOR="#212529">Estudiantes y Notas</FONT></B></TD></TR><TR><TD VALIGN="TOP" BGCOLOR="#ffffff"><TABLE BORDER='0' CELLBORDER='0' CELLSPACING='4'><TR><TD ALIGN='LEFT'>👨‍🏫 <FONT COLOR='#212529'>Carlos Arias</FONT></TD></TR></TABLE></TD><TD VALIGN="TOP" BGCOLOR="#ffffff"><TABLE BORDER='0' CELLBORDER='0' CELLSPACING='4'><TR><TD ALIGN="LEFT">🎓 <FONT COLOR="#212529">William Guala (2024001)</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#dc3545"><B>0.0 pts</B></FONT></TD></TR><TR><TD ALIGN="LEFT">🎓 <FONT COLOR="#212529">Ana Perez (2024002)</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#dc3545"><B>0.0 pts</B></FONT></TD></TR></TABLE></TD></TR><TR><TD COLSPAN="2" BGCOLOR="#f8f9fa">
+            <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8">
+                <TR>
+                    <TD ALIGN="CENTER"><FONT COLOR="#0d6efd"><B>👥 Inscritos: 2</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#27ae60"><B>✅ Aprob: 0</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#dc3545"><B>❌ Reprob: 2</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#6c757d"><B>📊 Promedio: 0.0</B></FONT></TD>
+                </TR>
+            </TABLE>
+            </TD></TR></TABLE></TD><TD VALIGN="TOP"><TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#ced4da"><TR><TD COLSPAN="2" BGCOLOR="#0d6efd"><FONT COLOR="#ffffff"><B>CURSO: Estructuras de Datos (0772)</B></FONT></TD></TR><TR><TD BGCOLOR="#f8f9fa"><B><FONT COLOR="#212529">Catedráticos</FONT></B></TD><TD BGCOLOR="#f8f9fa"><B><FONT COLOR="#212529">Estudiantes y Notas</FONT></B></TD></TR><TR><TD VALIGN="TOP" BGCOLOR="#ffffff"><TABLE BORDER='0' CELLBORDER='0' CELLSPACING='4'><TR><TD ALIGN='LEFT'>👨‍🏫 <FONT COLOR='#212529'>Luis Espino</FONT></TD></TR></TABLE></TD><TD VALIGN="TOP" BGCOLOR="#ffffff"><TABLE BORDER='0' CELLBORDER='0' CELLSPACING='4'><TR><TD ALIGN="LEFT">🎓 <FONT COLOR="#212529">William Guala (2024001)</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#dc3545"><B>0.0 pts</B></FONT></TD></TR></TABLE></TD></TR><TR><TD COLSPAN="2" BGCOLOR="#f8f9fa">
+            <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8">
+                <TR>
+                    <TD ALIGN="CENTER"><FONT COLOR="#0d6efd"><B>👥 Inscritos: 1</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#27ae60"><B>✅ Aprob: 0</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#dc3545"><B>❌ Reprob: 1</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#6c757d"><B>📊 Promedio: 0.0</B></FONT></TD>
+                </TR>
+            </TABLE>
+            </TD></TR></TABLE></TD><TD VALIGN="TOP"><TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8" COLOR="#ced4da"><TR><TD COLSPAN="2" BGCOLOR="#0d6efd"><FONT COLOR="#ffffff"><B>CURSO: Manejo e Implementacion de Archivos (0773)</B></FONT></TD></TR><TR><TD BGCOLOR="#f8f9fa"><B><FONT COLOR="#212529">Catedráticos</FONT></B></TD><TD BGCOLOR="#f8f9fa"><B><FONT COLOR="#212529">Estudiantes y Notas</FONT></B></TD></TR><TR><TD VALIGN="TOP" BGCOLOR="#ffffff"><TABLE BORDER='0' CELLBORDER='0' CELLSPACING='4'><TR><TD ALIGN='LEFT'><FONT COLOR='#ced4da'>Sin asignar</FONT></TD></TR></TABLE></TD><TD VALIGN="TOP" BGCOLOR="#ffffff"><TABLE BORDER='0' CELLBORDER='0' CELLSPACING='4'><TR><TD ALIGN='LEFT'><FONT COLOR='#ced4da'>Sin estudiantes</FONT></TD></TR></TABLE></TD></TR><TR><TD COLSPAN="2" BGCOLOR="#f8f9fa">
+            <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8">
+                <TR>
+                    <TD ALIGN="CENTER"><FONT COLOR="#0d6efd"><B>👥 Inscritos: 0</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#27ae60"><B>✅ Aprob: 0</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#dc3545"><B>❌ Reprob: 0</B></FONT></TD>
+                    <TD ALIGN="CENTER"><FONT COLOR="#6c757d"><B>📊 Promedio: 0.0</B></FONT></TD>
+                </TR>
+            </TABLE>
+            </TD></TR></TABLE></TD></TR></TABLE>>];
+}

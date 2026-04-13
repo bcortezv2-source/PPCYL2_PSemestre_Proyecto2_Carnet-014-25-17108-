@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  backend-api:
+    build: ./backend_flask
+    container_name: acadnet-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      # ESTA ES LA MAGIA: Guarda los XML en una carpeta real de tu PC/Servidor
+      - ./datos_persistentes:/app/registros
+    restart: unless-stopped
+
+  frontend-web:
+    build: ./frontend_django
+    container_name: acadnet-frontend
+    ports:
+      - "8000:8000"
+    environment:
+      # Le dice al frontend dónde está la API
+      - FLASK_URL=http://backend-api:5000
+    depends_on:
+      - backend-api
+    restart: unless-stopped

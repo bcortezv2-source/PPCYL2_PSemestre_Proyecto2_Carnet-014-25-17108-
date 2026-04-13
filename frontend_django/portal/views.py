@@ -4,7 +4,7 @@ import xmltodict
 import json
 
 # URL base del servidor Flask
-FLASK_URL = 'http://127.0.0.1:5000'
+FLASK_URL = 'http://backend-api:5000'
 
 def login_view(request):
     """Maneja el acceso al sistema y redirección por roles."""
@@ -77,9 +77,9 @@ def tutor_dashboard(request):
     if request.session.get('rol') != 'tutor': return redirect('login')
     usuario = request.session.get('usuario')
     
-    # --- CORRECCIÓN: Inicializamos todas las variables aquí arriba ---
+#    Inicializacion de variables para evitar errores de referencia antes de asignarles valores reales
     mensaje, reporte_url = "", ""
-    datos_graficas_json = "{}"  # <-- ¡Esta es la variable que faltaba inicializar!
+    datos_graficas_json = "{}"  #inicializa como string JSON vacío para evitar errores en la plantilla
     errores_validacion = []
     horarios, cursos_asignados = [], []
     tab = request.GET.get('tab', 'carga')

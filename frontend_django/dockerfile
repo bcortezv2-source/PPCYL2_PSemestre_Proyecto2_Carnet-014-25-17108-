@@ -1,0 +1,16 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+# Recolecta los archivos estáticos (CSS, JS) para producción
+RUN python manage.py collectstatic --noinput
+
+EXPOSE 8000
+
+# OJO: Cambia "mi_proyecto" por el nombre real de la carpeta donde está tu wsgi.py
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "acadnet.wsgi:application"]
