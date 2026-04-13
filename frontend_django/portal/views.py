@@ -11,7 +11,7 @@ FLASK_URL = 'http://backend-api:5000'
 PUBLIC_URL = 'http://18.222.231.151:5000'
 
 def login_view(request):
-    # ... (tu código de login se mantiene igual)
+    """Maneja el acceso al sistema y redirección por roles."""
     error = ""
     if request.method == 'POST':
         usuario = request.POST.get('usuario')
@@ -34,10 +34,12 @@ def login_view(request):
     return render(request, 'portal/login.html', {'error': error})
 
 def logout_view(request):
+    """Limpia la sesión y sale del sistema."""
     request.session.flush()
     return redirect('login')
 
 def admin_dashboard(request):
+    """Panel de Administración: Carga masiva, listado de usuarios y reporte general."""
     if request.session.get('rol') != 'administrador': return redirect('login')
 
     xml_salida = ""
@@ -56,9 +58,9 @@ def admin_dashboard(request):
         elif tab == 'reportes':
             res_r = requests.get(f'{FLASK_URL}/reporte_admin_general')
             if res_r.status_code == 200: 
-                # TRADUCCIÓN DE URL: Reemplazamos el host interno por el público de AWS
+                # TRADUCCIÓN DE URL: Atrapa 127.0.0.1 o backend-api y lo vuelve público
                 url_interna = res_r.json().get('url', '')
-                reporte_url = url_interna.replace('http://backend-api:5000', PUBLIC_URL)
+                reporte_url = url_interna.replace('http://127.0.0.1:5000', PUBLIC_URL).replace('http://backend-api:5000', PUBLIC_URL)
     except Exception as e:
         xml_salida = f"Error de comunicación: {str(e)}"
 
@@ -78,10 +80,12 @@ def admin_dashboard(request):
     })
 
 def tutor_dashboard(request):
+    """Panel de Tutor: Gestión de notas, horarios y reporte por materia."""
     if request.session.get('rol') != 'tutor': return redirect('login')
     usuario = request.session.get('usuario')
+    
     mensaje, reporte_url = "", ""
-    datos_graficas_json = "{}"
+    datos_graficas_json = "{}"  
     errores_validacion = []
     horarios, cursos_asignados = [], []
     tab = request.GET.get('tab', 'carga')
@@ -98,7 +102,7 @@ def tutor_dashboard(request):
             if res_r.status_code == 200: 
                 # TRADUCCIÓN DE URL
                 url_interna = res_r.json().get('url', '')
-                reporte_url = url_interna.replace('http://backend-api:5000', PUBLIC_URL)
+                reporte_url = url_interna.replace('http://127.0.0.1:5000', PUBLIC_URL).replace('http://backend-api:5000', PUBLIC_URL)
             
             res_g = requests.get(f'{FLASK_URL}/datos_graficas_tutor/{usuario}')
             if res_g.status_code == 200: 
@@ -126,6 +130,7 @@ def tutor_dashboard(request):
     })
 
 def estudiante_dashboard(request):
+    """Panel de Estudiante: Consulta de notas (matriz) y horarios personales."""
     if request.session.get('rol') != 'estudiante': return redirect('login')
     usuario = request.session.get('usuario')
     notas_agrupadas = {}
@@ -152,7 +157,7 @@ def estudiante_dashboard(request):
             if res_r.status_code == 200: 
                 # TRADUCCIÓN DE URL
                 url_interna = res_r.json().get('url', '')
-                reporte_url = url_interna.replace('http://backend-api:5000', PUBLIC_URL)
+                reporte_url = url_interna.replace('http://127.0.0.1:5000', PUBLIC_URL).replace('http://backend-api:5000', PUBLIC_URL)
     except Exception as e:
         error = f"Error al conectar con la bóveda: {str(e)}"
 
