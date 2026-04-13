@@ -1,6 +1,7 @@
 class NodoMatriz:
-    def __init__(self, actividad, carnet, nota):
+    def __init__(self, curso, actividad, carnet, nota):
         # Datos de la intersección
+        self.curso = curso          # <-- GUARDA EL CÓDIGO DEL CURSO
         self.actividad = actividad  # Fila
         self.carnet = carnet        # Columna
         self.nota = nota            # Valor a guardar
@@ -64,9 +65,8 @@ class MatrizDispersa:
         self.filas = ListaCabecera()      # Actividades
         self.columnas = ListaCabecera()   # Carnets
 
-    def insertar(self, actividad, carnet, nota):
-        nuevo_nodo = NodoMatriz(actividad, carnet, nota)
-
+    def insertar(self, curso, actividad, carnet, nota):
+        nuevo_nodo = NodoMatriz(curso, actividad, carnet, nota)  
         # busca o crea la cabecera de la fila (Actividad)
         nodo_fila = self.filas.buscar(actividad)
         if nodo_fila is None:

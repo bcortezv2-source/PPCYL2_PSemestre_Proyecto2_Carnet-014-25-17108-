@@ -1,0 +1,12 @@
+:root {
+    --colorAmarillo: hsl(47, 80%, 63%);
+    --colorWhite: hsl(0, 0%, 100%);
+    --colorGrey: hsl(0, 0%, 96%);
+    --colorRojo: hsl(0, 75%, 55%);
+    --colorVerde: hsl(145, 60%, 45%);
+    --colorAzul: hsl(210, 80%, 55%);
+    --colorAzulClaro: hsl(210, 80%, 70%);
+    --colorGray500: hsl(0, 0%, 89%);
+    --colorGray950: hsl(0, 0%, 7%);
+    --sombra: 4px 6px 1px 2px;
+}

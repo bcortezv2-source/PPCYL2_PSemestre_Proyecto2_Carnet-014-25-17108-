@@ -1,72 +1,35 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PPCYL2-AcadNet | Login</title>
-    <style>
-        body { 
-            background-color: #fce4ec; 
-            font-family: 'Arial', sans-serif; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
-            margin: 0; 
-        }
-        .login-box { 
-            background-color: #ffffff; 
-            padding: 40px; 
-            border-radius: 12px; 
-            box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
-            text-align: center; 
-            border: 2px solid #f06292;
-            width: 300px;
-        }
-        h2 { color: #d81b60; margin-bottom: 5px;}
-        p { color: #888; margin-bottom: 20px;}
-        input { 
-            display: block; 
-            width: 100%; 
-            margin: 10px 0; 
-            padding: 12px; 
-            border: 1px solid #f8bbd0; 
-            border-radius: 6px; 
-            box-sizing: border-box; 
-            outline: none;
-        }
-        input:focus { border-color: #e91e63; }
-        button { 
-            background-color: #e91e63; 
-            color: white; 
-            border: none; 
-            padding: 12px 20px; 
-            border-radius: 6px; 
-            cursor: pointer; 
-            font-size: 16px; 
-            width: 100%; 
-            font-weight: bold;
-            margin-top: 10px;
-        }
-        button:hover { background-color: #c2185b; }
-        .error { color: #d32f2f; font-size: 14px; font-weight: bold; }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'css/loginStyles.css' %}" />
+    <title>PPCYL2-ACADNET | Login</title>
+    <!-- icono de ojo de contraseña -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 </head>
+
 <body>
     <div class="login-box">
-        <h2>PPCYL2 - AcadNet</h2>
+        <h2>PPCYL2 - ACADNET</h2>
         <p>Identifícate para entrar</p>
-        
+
         {% if error %}
-            <p class="error">{{ error }}</p>
+        <p class="error">{{ error }}</p>
         {% endif %}
-        
+
         <form method="POST">
-            {% csrf_token %} 
-            <input type="text" name="usuario" placeholder="Usuario o Carnet" required>
-            <input type="password" name="contrasenia" placeholder="Contraseña" required>
+            {% csrf_token %}
+            <input type="text" name="usuario" placeholder="Usuario o Carnet" required />
+            <div class="password-box">
+                <input type="password" name="contrasenia" placeholder="Contraseña" required />
+                <i class="fa-solid fa-eye" id="togglePassword"></i>
+            </div>
             <button type="submit">Ingresar</button>
         </form>
     </div>
 </body>
+<script src="{% static 'js/login.js' %}"></script>
 </html>

@@ -1,0 +1,256 @@
+@import url("variables.css");
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: var(--colorGrey);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background-color: var(--colorWhite);
+    border-right: 2px solid var(--colorAmarillo);
+    padding: 20px;
+    box-shadow: var(--sombra) rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-icon svg {
+    width: 80px;
+    height: 80px;
+    fill: var(--colorAmarillo);
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.sidebar h3 {
+    color: var(--colorGray950);
+    text-align: center;
+    border-bottom: 1px solid var(--colorGray500);
+    padding-bottom: 10px;
+}
+
+/* LINKS */
+.sidebar a {
+    display: block;
+    padding: 12px;
+    color: var(--colorGray950);
+    text-decoration: none;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--colorAmarillo);
+    color: var(--colorGray950);
+    border-color: var(--colorAmarillo);
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+h1,
+h2 {
+    color: var(--colorGray950);
+}
+
+/* CARDS */
+.box {
+    background: var(--colorWhite);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--sombra) rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--colorGray500);
+}
+
+th {
+    background-color: var(--colorAmarillo);
+    color: var(--colorGray950);
+}
+
+tr:hover {
+    background-color: var(--colorGrey);
+}
+
+/* MENSAJE ERROR */
+.error-msg {
+    color: var(--colorRojo);
+    font-weight: bold;
+    background-color: hsl(0, 75%, 92%);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* VACÍO */
+.vacio-msg {
+    text-align: center;
+    color: var(--colorGray500);
+    font-style: italic;
+    padding: 20px;
+}
+
+/* DETAILS */
+details {
+    margin-bottom: 15px;
+    border: 1px solid var(--colorGray500);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--colorWhite);
+}
+
+summary {
+    background-color: var(--colorAmarillo);
+    color: var(--colorGray950);
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: ' ▼';
+    float: right;
+}
+
+details[open] summary::after {
+    content: ' ▲';
+}
+
+details>div {
+    padding: 15px;
+}
+
+/* BOTÓN CERRAR SESIÓN */
+a.btnCerrarSesion {
+    margin-top: 80px;
+    color: white;
+    background-color: var(--colorRojo);
+}
+
+a.btnCerrarSesion:hover {
+    background-color: var(--colorWhite);
+    color: var(--colorRojo);
+    border-color: var(--colorRojo);
+}
+
+/* EXTRA UX */
+.box:hover {
+    transition: 0.2s;
+}
+
+.report-img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #f06292;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Estilos para la tabla de notas */
+.actividades-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actividades-list li {
+    padding: 4px 0;
+    border-bottom: 1px dashed #f8bbd0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.actividades-list li:last-child {
+    border-bottom: none;
+}
+
+.report-img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #f06292;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+details {
+    margin-bottom: 15px;
+    border: 1px solid #f8bbd0;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: white;
+}
+
+summary {
+    background-color: #f06292;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    outline: none;
+    font-size: 16px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: ' ▼';
+    float: right;
+}
+
+details[open] summary::after {
+    content: ' ▲';
+}
+
+.nota-total-fila {
+    background-color: #fce4ec;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.vacio-msg {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    padding: 20px;
+}

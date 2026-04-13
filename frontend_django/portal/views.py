@@ -3,9 +3,11 @@ import requests
 import xmltodict
 import json
 
+# URL base del servidor Flask
 FLASK_URL = 'http://127.0.0.1:5000'
 
 def login_view(request):
+    """Maneja el acceso al sistema y redirección por roles."""
     error = ""
     if request.method == 'POST':
         usuario = request.POST.get('usuario')
@@ -28,17 +30,18 @@ def login_view(request):
     return render(request, 'portal/login.html', {'error': error})
 
 def logout_view(request):
+    """Limpia la sesión y sale del sistema."""
     request.session.flush()
     return redirect('login')
 
 def admin_dashboard(request):
-    """Vista del administrador: Permite carga, visualización de usuarios y cursos asignados."""
+    """Panel de Administración: Carga masiva, listado de usuarios y reporte general."""
     if request.session.get('rol') != 'administrador': return redirect('login')
 
     xml_salida = ""
     usuarios = {"tutores": [], "estudiantes": []}
     reporte_cursos = []
-    
+    reporte_url = ""
     tab = request.GET.get('tab', 'carga')
 
     try:
@@ -48,33 +51,35 @@ def admin_dashboard(request):
         elif tab == 'cursos':
             res_c = requests.get(f'{FLASK_URL}/reporte_admin_cursos')
             if res_c.status_code == 200: reporte_cursos = res_c.json().get('cursos_asignados', [])
+        elif tab == 'reportes':
+            res_r = requests.get(f'{FLASK_URL}/reporte_admin_general')
+            if res_r.status_code == 200: reporte_url = res_r.json().get('url')
     except Exception as e:
-        xml_salida = f"Error al cargar datos del servidor: {str(e)}"
+        xml_salida = f"Error de comunicación: {str(e)}"
 
     if request.method == 'POST':
         xml_entrada = request.POST.get('xml_entrada', '')
         if xml_entrada:
             try:
-                diccionario_datos = xmltodict.parse(xml_entrada)
-                json_para_flask = json.dumps(diccionario_datos)
-                respuesta = requests.post(f'{FLASK_URL}/cargar_configuracion', json=json.loads(json_para_flask))
-
-                if respuesta.status_code == 200: xml_salida = respuesta.text
-                else: xml_salida = f"Error del servidor: {respuesta.text}"
+                diccionario = xmltodict.parse(xml_entrada)
+                respuesta = requests.post(f'{FLASK_URL}/cargar_configuracion', json=diccionario)
+                xml_salida = respuesta.text if respuesta.status_code == 200 else f"Error: {respuesta.text}"
             except Exception as e:
-                xml_salida = f"Error local al parsear el archivo: {str(e)}"
+                xml_salida = f"Error de formato XML: {str(e)}"
 
     return render(request, 'portal/admin_dashboard.html', {
-        'xml_salida': xml_salida,
-        'usuarios': usuarios,
-        'reporte_cursos': reporte_cursos,
-        'tab': tab
+        'xml_salida': xml_salida, 'usuarios': usuarios, 
+        'reporte_cursos': reporte_cursos, 'reporte_url': reporte_url, 'tab': tab
     })
 
 def tutor_dashboard(request):
+    """Panel de Tutor: Gestión de notas, horarios y reporte por materia."""
     if request.session.get('rol') != 'tutor': return redirect('login')
     usuario = request.session.get('usuario')
-    mensaje = ""
+    
+    # --- CORRECCIÓN: Inicializamos todas las variables aquí arriba ---
+    mensaje, reporte_url = "", ""
+    datos_graficas_json = "{}"  # <-- ¡Esta es la variable que faltaba inicializar!
     errores_validacion = []
     horarios, cursos_asignados = [], []
     tab = request.GET.get('tab', 'carga')
@@ -86,43 +91,41 @@ def tutor_dashboard(request):
         elif tab == 'cursos':
             res_c = requests.get(f'{FLASK_URL}/cursos_tutor/{usuario}')
             if res_c.status_code == 200: cursos_asignados = res_c.json().get('cursos', [])
+        elif tab == 'reportes':
+            res_r = requests.get(f'{FLASK_URL}/reporte_tutor_materia/{usuario}')
+            if res_r.status_code == 200: reporte_url = res_r.json().get('url')
+            
+            res_g = requests.get(f'{FLASK_URL}/datos_graficas_tutor/{usuario}')
+            if res_g.status_code == 200: 
+                datos_graficas_json = json.dumps(res_g.json())
     except Exception as e:
-        errores_validacion.append(f"Error al obtener datos: {str(e)}")
+        errores_validacion.append(f"Error de red: {str(e)}")
 
     if request.method == 'POST':
-        tipo_accion = request.POST.get('tipo_accion')
-        xml_entrada = request.POST.get('xml_entrada', '')
-
-        if xml_entrada:
+        tipo = request.POST.get('tipo_accion')
+        xml = request.POST.get('xml_entrada', '')
+        if xml:
             try:
-                if tipo_accion == 'horarios':
-                    res = requests.post(f'{FLASK_URL}/cargar_horarios?tutor_id={usuario}', data=xml_entrada.encode('utf-8'))
-                    data = res.json()
-                    mensaje = data.get('mensaje', 'Procesamiento de horarios finalizado.')
-                    if 'errores' in data: errores_validacion.extend(data.get('errores', []))
-                    elif 'error' in data: errores_validacion.append(data.get('error'))
-                    if tab == 'horarios':
-                        res_h = requests.get(f'{FLASK_URL}/horarios_tutor/{usuario}')
-                        if res_h.status_code == 200: horarios = res_h.json().get('horarios', [])
-                elif tipo_accion == 'notas':
-                    res = requests.post(f'{FLASK_URL}/ingresar_notas?tutor_id={usuario}', data=xml_entrada.encode('utf-8'))
-                    data = res.json()
-                    mensaje = data.get('mensaje', 'Procesamiento de notas finalizado.')
-                    if 'errores' in data: errores_validacion.extend(data.get('errores', []))
-                    elif 'error' in data: errores_validacion.append(data.get('error'))
+                ruta = 'cargar_horarios' if tipo == 'horarios' else 'ingresar_notas'
+                res = requests.post(f'{FLASK_URL}/{ruta}?tutor_id={usuario}', data=xml.encode('utf-8'))
+                data = res.json()
+                mensaje = data.get('mensaje', 'Procesado.')
+                if 'errores' in data: errores_validacion.extend(data['errores'])
             except Exception as e:
-                errores_validacion.append(f"Error de conexión con el backend: {str(e)}")
+                errores_validacion.append(str(e))
 
     return render(request, 'portal/tutor_dashboard.html', {
         'usuario': usuario, 'mensaje': mensaje, 'errores': errores_validacion, 
-        'horarios': horarios, 'cursos_asignados': cursos_asignados, 'tab': tab
+        'horarios': horarios, 'cursos_asignados': cursos_asignados, 
+        'reporte_url': reporte_url, 'datos_graficas_json': datos_graficas_json, 'tab': tab
     })
 
 def estudiante_dashboard(request):
+    """Panel de Estudiante: Consulta de notas (matriz) y horarios personales."""
     if request.session.get('rol') != 'estudiante': return redirect('login')
     usuario = request.session.get('usuario')
     notas_agrupadas = {}
-    horarios = []
+    horarios, reporte_url = [], ""
     error = ""
     tab = request.GET.get('tab', 'notas')
 
@@ -131,16 +134,25 @@ def estudiante_dashboard(request):
             res_n = requests.get(f'{FLASK_URL}/notas_estudiante/{usuario}')
             if res_n.status_code == 200: 
                 for n in res_n.json().get('notas', []):
-                    curso = n.get('curso', 'Sin Asignar')
-                    if curso not in notas_agrupadas: notas_agrupadas[curso] = []
-                    notas_agrupadas[curso].append(n)
+                    curso = n.get('curso', 'Materia sin asignar')
+                    # Convertimos el valor a número para poder sumarlo
+                    valor = float(n.get('valor', 0)) 
+                    
+                    if curso not in notas_agrupadas: 
+                        notas_agrupadas[curso] = {'actividades': [], 'total': 0}
+                        
+                    notas_agrupadas[curso]['actividades'].append(n)
+                    notas_agrupadas[curso]['total'] += valor
         elif tab == 'horarios':
             res_h = requests.get(f'{FLASK_URL}/horarios_estudiante/{usuario}')
             if res_h.status_code == 200: horarios = res_h.json().get('horarios', [])
+        elif tab == 'reportes':
+            res_r = requests.get(f'{FLASK_URL}/reporte_estudiante_notas/{usuario}')
+            if res_r.status_code == 200: reporte_url = res_r.json().get('url')
     except Exception as e:
-        error = "Error de conexión con el servidor de datos."
+        error = f"Error al conectar con la bóveda: {str(e)}"
 
     return render(request, 'portal/estudiante_dashboard.html', {
         'usuario': usuario, 'notas_agrupadas': notas_agrupadas, 
-        'horarios': horarios, 'error': error, 'tab': tab
+        'horarios': horarios, 'reporte_url': reporte_url, 'error': error, 'tab': tab
     })

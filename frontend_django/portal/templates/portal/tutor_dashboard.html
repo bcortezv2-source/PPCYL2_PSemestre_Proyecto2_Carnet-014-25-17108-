@@ -1,122 +1,196 @@
-<!DOCTYPE html>
+{% load static %}
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Panel de Tutor | AcadNet</title>
-    <style>
-        body { margin: 0; font-family: 'Arial', sans-serif; display: flex; height: 100vh; background-color: #fce4ec; }
-        .sidebar { width: 250px; background-color: #ffffff; border-right: 2px solid #f06292; padding: 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.1); }
-        .sidebar-icon svg { width: 80px; height: 80px; fill: #d81b60; display: block; margin: 0 auto 20px;}
-        .sidebar h3 { color: #d81b60; text-align: center; border-bottom: 1px solid #f8bbd0; padding-bottom: 10px; }
-        .sidebar a { display: block; padding: 12px; color: #555; text-decoration: none; margin-bottom: 8px; border-radius: 5px; font-weight: bold; border: 1px solid transparent;}
-        .sidebar a:hover, .sidebar a.active { background-color: #f8bbd0; color: #d81b60; border-color: #f06292;}
-        .content { flex: 1; padding: 30px; overflow-y: auto; }
-        h1, h2 { color: #d81b60; margin-top: 0;}
-        .box { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px;}
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #f8bbd0; }
-        th { background-color: #f06292; color: white; border-radius: 4px 4px 0 0; }
-        tr:hover { background-color: #fce4ec; }
-        textarea { width: 100%; height: 150px; padding: 10px; border: 1px solid #f8bbd0; border-radius: 5px; font-family: monospace; margin-bottom: 15px; resize: vertical;}
-        select { width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #f06292; border-radius: 5px; font-size: 16px; background-color: white; color: #d81b60; font-weight: bold; cursor: pointer;}
-        button { background-color: #d81b60; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 16px;}
-        button:hover { background-color: #c2185b; }
-        .msg-success { color: #2e7d32; background-color: #e8f5e9; padding: 15px; border-radius: 5px; margin-bottom: 15px; font-weight: bold;}
-        .msg-error { color: #c62828; background-color: #ffebee; padding: 10px; border-radius: 5px; margin-bottom: 5px;}
-        .vacio-msg { text-align: center; color: #888; font-style: italic; padding: 20px;}
-    </style>
+  <meta charset="UTF-8" />
+  <title>Panel de Tutor | AcadNet</title>
+  <link rel="stylesheet" href="{% static 'css/tutorStyles.css' %}" />
 </head>
 <body>
-    <div class="sidebar">
-        <div class="sidebar-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-        </div>
-        <h3>Tutor:<br>{{ usuario }}</h3>
-        
-        <a href="?tab=carga" class="{% if tab == 'carga' %}active{% endif %}">⚙️ Cargar Información</a>
-        <a href="?tab=cursos" class="{% if tab == 'cursos' %}active{% endif %}">📖 Mis Cursos</a>
-        <a href="?tab=horarios" class="{% if tab == 'horarios' %}active{% endif %}">📅 Mis Horarios</a>
-        <a href="{% url 'logout' %}" style="margin-top: 50px; color: #d32f2f;">🚪 Cerrar Sesión</a>
+  <div class="sidebar">
+    <div class="sidebar-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
     </div>
-    
-    <div class="content">
-        <h1>PANEL DE TUTOR</h1>
-        
-        {% if tab == 'carga' %}
-        <div class="box">
-            <h2>Cargar Información Académica</h2>
-            
-            {% if mensaje %}<div class="msg-success">{{ mensaje }}</div>{% endif %}
-            {% if errores %}
-                <div style="margin-bottom: 15px;">
-                    {% for error in errores %}<div class="msg-error">❌ {{ error }}</div>{% endfor %}
-                </div>
-            {% endif %}
+    <h3>Tutor:<br />{{ usuario }}</h3>
+    <a href="?tab=carga" class="{% if tab == 'carga' %}active{% endif %}">Cargar Información</a>
+    <a href="?tab=cursos" class="{% if tab == 'cursos' %}active{% endif %}">Mis Cursos</a>
+    <a href="?tab=horarios" class="{% if tab == 'horarios' %}active{% endif %}">Mis Horarios</a>
+    <a href="?tab=reportes" class="{% if tab == 'reportes' %}active{% endif %}">Reporte de Rendimiento</a>
+    <a href="{% url 'logout' %}" class="btnCerrarSesion"> Cerrar Sesión</a>
+  </div>
 
-            <form method="POST">
-                {% csrf_token %}
-                <select name="tipo_accion" required>
-                    <option value="" disabled selected>-- Selecciona el tipo de archivo a procesar --</option>
-                    <option value="notas">Ingresar Notas (Matriz)</option>
-                    <option value="horarios">Cargar Horarios (Validación)</option>
-                </select>
-                <textarea name="xml_entrada" placeholder="Pega aquí el contenido XML..." required></textarea>
-                <button type="submit">Procesar Archivo</button>
-            </form>
-        </div>
+  <div class="content">
+    <h1>PANEL DE TUTOR</h1>
 
-        {% elif tab == 'cursos' %}
-        <div class="box">
-            <h2>Mis Cursos Asignados</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Código del Curso</th>
-                        <th>Nombre del Curso</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for curso in cursos_asignados %}
-                    <tr>
-                        <td style="font-weight: bold; color: #d81b60;">{{ curso.codigo }}</td>
-                        <td>{{ curso.nombre }}</td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="2" class="vacio-msg">No tienes cursos asignados en el sistema en este momento.</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+    {% if tab == 'carga' %}
+    <div class="box">
+      <h2>Cargar Información Académica</h2>
+      {% if mensaje %}<div class="msg-success">{{ mensaje }}</div>{% endif %} 
+      {% if errores %}
+        {% for error in errores %}<div class="msg-error">{{ error }}</div>{% endfor %}
+      {% endif %}
+      <form method="POST">
+        {% csrf_token %}
+        <select name="tipo_accion" required>
+          <option value="" disabled selected>-- Selecciona tipo de archivo --</option>
+          <option value="notas">Ingresar Notas (Matriz)</option>
+          <option value="horarios">Cargar Horarios (Validación)</option>
+        </select>
+        <textarea name="xml_entrada" placeholder="Pega XML aquí..." required></textarea>
+        <button type="submit">Procesar Archivo</button>
+      </form>
+    </div>
 
-        {% elif tab == 'horarios' %}
-        <div class="box">
-            <h2>Mis Horarios Asignados</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Código de Curso</th>
-                        <th>Hora de Inicio</th>
-                        <th>Hora de Fin</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for horario in horarios %}
-                    <tr>
-                        <td style="font-weight: bold; color: #d81b60;">{{ horario.curso }}</td>
-                        <td>{{ horario.inicio }}</td>
-                        <td>{{ horario.fin }}</td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="3" class="vacio-msg">No tienes horarios registrados en el sistema.</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    {% elif tab == 'cursos' %}
+    <div class="box">
+      <h2>Mis Cursos Asignados</h2>
+      <table>
+        <thead><tr><th>Código</th><th>Nombre</th></tr></thead>
+        <tbody>
+          {% for curso in cursos_asignados %}
+          <tr><td style="font-weight: bold; color: #27ae60">{{ curso.codigo }}</td><td>{{ curso.nombre }}</td></tr>
+          {% empty %}
+          <tr><td colspan="2" class="vacio-msg">Sin cursos asignados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% elif tab == 'horarios' %}
+    <div class="box">
+      <h2>Mis Horarios Asignados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Código de Curso</th>
+            <th>Hora de Inicio</th>
+            <th>Hora de Fin</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for horario in horarios %}
+          <tr>
+            <td style="font-weight: bold; color: #27ae60">{{ horario.curso }}</td>
+            <td>{{ horario.inicio }}</td>
+            <td>{{ horario.fin }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="vacio-msg">No tienes horarios registrados en el sistema.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% elif tab == 'reportes' %}
+    <div class="box report-container">
+      <h2>Módulo de Reportes Analíticos</h2>
+      <select id="selector_tipo_reporte" onchange="cambiarVistaReporte(this.value)">
+        <option value="matriz" selected>Resumen Visual (Matriz Dispersa)</option>
+        <option value="promedios">Promedio de Notas por Actividad</option>
+        <option value="tops">TOP de Notas por Actividad</option>
+      </select>
+
+      <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+
+      <div id="vista_matriz">
+        {% if reporte_url %}
+        <button type="button" onclick="generarPDF('zona_pdf_matriz', 'Matriz_Notas_AcadNet')" style="background-color: #27ae60; margin-bottom: 15px;">Descargar Matriz en PDF</button>
+        <div id="zona_pdf_matriz" style="background: white; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+          <h3 style="text-align: center; color: #27ae60;">Cuadro Oficial de Calificaciones</h3>
+          <img src="{{ reporte_url }}" crossorigin="anonymous" style="max-width: 100%;">
         </div>
+        {% else %}
+        <p class="vacio-msg">No hay datos suficientes para generar la matriz de notas.</p>
         {% endif %}
+      </div>
+
+      <div id="vista_promedios" style="display: none;">
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <select id="select_curso_promedios" style="flex: 1; margin: 0;"></select>
+          <button type="button" onclick="generarPDF('zona_pdf_promedios', 'Reporte_Promedios')" style="background-color: #27ae60;">Descargar PDF</button>
+        </div>
+        <div id="zona_pdf_promedios" style="background: white; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+          <h4 id="titulo_promedios" style="text-align: center; color: #27ae60;"></h4>
+          <canvas id="chartPromedios"></canvas>
+        </div>
+      </div>
+
+      <div id="vista_tops" style="display: none;">
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+          <select id="select_curso_tops" style="flex: 1; margin: 0;"></select>
+          <select id="select_actividad_tops" style="flex: 1; margin: 0;"></select>
+          <button type="button" onclick="generarPDF('zona_pdf_tops', 'Reporte_Tops')" style="background-color: #27ae60;">Descargar PDF</button>
+        </div>
+        <div id="zona_pdf_tops" style="background: white; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+          <h4 id="titulo_tops" style="text-align: center; color: #27ae60;"></h4>
+          <canvas id="chartTops"></canvas>
+        </div>
+      </div>
     </div>
+    {% endif %}
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="{% static 'js/reporte.js' %}"></script>
+
+  <script>
+      {% if tab == 'reportes' %}
+      const dataGraficas = {{ datos_graficas_json|safe }};
+      let chartPromediosObj = null, chartTopsObj = null;
+
+      window.onload = function() {
+          const cursosKeys = Object.keys(dataGraficas);
+          if (cursosKeys.length === 0) return;
+
+          const selCursoProm = document.getElementById('select_curso_promedios');
+          const selCursoTop = document.getElementById('select_curso_tops');
+          const selActTop = document.getElementById('select_actividad_tops');
+
+          cursosKeys.forEach(cod => {
+              let opt = `<option value="${cod}">${dataGraficas[cod].nombre}</option>`;
+              selCursoProm.innerHTML += opt; selCursoTop.innerHTML += opt;
+          });
+
+          selCursoProm.onchange = () => {
+              const d = dataGraficas[selCursoProm.value];
+              document.getElementById('titulo_promedios').innerText = "Promedios: " + d.nombre;
+              if(chartPromediosObj) chartPromediosObj.destroy();
+              chartPromediosObj = new Chart(document.getElementById('chartPromedios'), {
+                  type: 'bar',
+                  data: { labels: Object.keys(d.promedios), datasets: [{ label: 'Pts', data: Object.values(d.promedios), backgroundColor: '#27ae60' }] },
+                  options: { scales: { y: { beginAtZero: true, max: 100 } } }
+              });
+          };
+
+          selCursoTop.onchange = () => {
+              selActTop.innerHTML = '';
+              dataGraficas[selCursoTop.value].actividades.forEach(a => selActTop.innerHTML += `<option value="${a}">${a}</option>`);
+              if (dataGraficas[selCursoTop.value].actividades.length > 0) {
+                  selActTop.onchange();
+              }
+          };
+
+          selActTop.onchange = () => {
+              const d = dataGraficas[selCursoTop.value];
+              const act = selActTop.value;
+              if(!act) return;
+              
+              document.getElementById('titulo_tops').innerText = "Top: " + act;
+              if(chartTopsObj) chartTopsObj.destroy();
+              chartTopsObj = new Chart(document.getElementById('chartTops'), {
+                  type: 'bar',
+                  data: { labels: d.tops[act].map(e => e.carnet), datasets: [{ label: 'Nota', data: d.tops[act].map(e => e.nota), backgroundColor: '#0d6efd' }] },
+                  options: { scales: { y: { beginAtZero: true, max: 100 } } }
+              });
+          };
+
+          selCursoProm.onchange(); 
+          if(selCursoTop.options.length > 0) selCursoTop.onchange();
+      };
+      {% endif %}
+  </script>
 </body>
 </html>

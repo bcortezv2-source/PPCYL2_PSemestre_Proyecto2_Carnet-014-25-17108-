@@ -1,0 +1,24 @@
+digraph G {
+  rankdir=TB;
+  node [shape=none, margin=0, fontname="Montserrat, Arial"];
+  "curso_0772" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="10" COLOR="#adb5bd"><TR><TD COLSPAN="3" BGCOLOR="#27ae60"><FONT COLOR="#ffffff" POINT-SIZE="14"><B>RESUMEN DE NOTAS: Estructuras de Datos (0772)</B></FONT></TD></TR><TR><TD BGCOLOR="#f8f9fa"><B>Actividades \ Estudiantes</B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#212529">Brandon Sistema<BR/>(2024001)</FONT></B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#212529">Carlos Ruiz<BR/>(2024003)</FONT></B></TD></TR><TR><TD BGCOLOR="#ffffff" ALIGN="LEFT"><B><FONT COLOR="#27ae60">Examen Final</FONT></B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><B>75.0</B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><B>55.0</B></TD></TR><TR><TD BGCOLOR="#f8f9fa" ALIGN="RIGHT"><B>NOTA FINAL:</B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#27ae60">75.0 pts</FONT></B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#dc3545">55.0 pts</FONT></B></TD></TR><TR><TD COLSPAN="3" BGCOLOR="#ffffff">
+                <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8">
+                    <TR>
+                        <TD ALIGN="CENTER"><FONT COLOR="#212529"><B>👥 Inscritos: 2</B></FONT></TD>
+                        <TD ALIGN="CENTER"><FONT COLOR="#27ae60"><B>✅ Aprob: 1</B></FONT></TD>
+                        <TD ALIGN="CENTER"><FONT COLOR="#dc3545"><B>❌ Reprob: 1</B></FONT></TD>
+                        <TD ALIGN="CENTER"><FONT COLOR="#212529"><B>📊 Promedio: 65.0</B></FONT></TD>
+                    </TR>
+                </TABLE>
+                </TD></TR></TABLE>>];
+  "curso_0773" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="10" COLOR="#adb5bd"><TR><TD COLSPAN="3" BGCOLOR="#27ae60"><FONT COLOR="#ffffff" POINT-SIZE="14"><B>RESUMEN DE NOTAS: Manejo e Implementacion de Archivos (0773)</B></FONT></TD></TR><TR><TD BGCOLOR="#f8f9fa"><B>Actividades \ Estudiantes</B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#212529">Carlos Ruiz<BR/>(2024003)</FONT></B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#212529">Maria Gomez<BR/>(2024004)</FONT></B></TD></TR><TR><TD BGCOLOR="#ffffff" ALIGN="LEFT"><B><FONT COLOR="#27ae60">Proyecto Fase 1</FONT></B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><B>30.0</B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><FONT COLOR="#adb5bd">-</FONT></TD></TR><TR><TD BGCOLOR="#ffffff" ALIGN="LEFT"><B><FONT COLOR="#27ae60">Proyecto Fase 2</FONT></B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><B>40.0</B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><FONT COLOR="#adb5bd">-</FONT></TD></TR><TR><TD BGCOLOR="#ffffff" ALIGN="LEFT"><B><FONT COLOR="#27ae60">Proyecto Unico</FONT></B></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><FONT COLOR="#adb5bd">-</FONT></TD><TD BGCOLOR="#ffffff" ALIGN="CENTER"><B>100.0</B></TD></TR><TR><TD BGCOLOR="#f8f9fa" ALIGN="RIGHT"><B>NOTA FINAL:</B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#27ae60">70.0 pts</FONT></B></TD><TD BGCOLOR="#f8f9fa" ALIGN="CENTER"><B><FONT COLOR="#27ae60">100.0 pts</FONT></B></TD></TR><TR><TD COLSPAN="3" BGCOLOR="#ffffff">
+                <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8">
+                    <TR>
+                        <TD ALIGN="CENTER"><FONT COLOR="#212529"><B>👥 Inscritos: 2</B></FONT></TD>
+                        <TD ALIGN="CENTER"><FONT COLOR="#27ae60"><B>✅ Aprob: 2</B></FONT></TD>
+                        <TD ALIGN="CENTER"><FONT COLOR="#dc3545"><B>❌ Reprob: 0</B></FONT></TD>
+                        <TD ALIGN="CENTER"><FONT COLOR="#212529"><B>📊 Promedio: 85.0</B></FONT></TD>
+                    </TR>
+                </TABLE>
+                </TD></TR></TABLE>>];
+}
