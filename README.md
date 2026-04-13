@@ -1,33 +1,37 @@
-AcadNet - Sistema de Gestión Académica
+Aquí tienes el documento unificado, formateado profesionalmente con Markdown y sin un solo emoji, listo para copiar y pegar en tu repositorio:
 
-INTEGRANTES:
-Brayan Alexander Alfonso Cortez Vicente     014-25-17108
-Antonhy Bladimir Rodriguez Caceres          014-25-27
-Kevin Alexander Lopez Escobar               014-25-8237
-Erwin Alexander Acajabon Gomez              014-25-6753
+Markdown
+# AcadNet - Sistema de Gestión Académica
+
+**INTEGRANTES:**
+* Brayan Alexander Alfonso Cortez Vicente - 014-25-17108
+* Antonhy Bladimir Rodriguez Caceres - 014-25-27
+* Kevin Alexander Lopez Escobar - 014-25-8237
+* Erwin Alexander Acajabon Gomez - 014-25-6753
 
 AcadNet es una plataforma integral de gestión académica diseñada bajo una arquitectura desacoplada de microservicios. El sistema permite la administración de cursos, estudiantes y catedráticos, utilizando estructuras de datos avanzadas (Matriz Dispersa) para el manejo eficiente de calificaciones y reportes en tiempo real.
 
-Arquitectura del Sistema
+---
+
+## Arquitectura del Sistema
 El proyecto se divide en dos componentes principales que se comunican a través de una API REST:
 
-Frontend (Django): Encargado de la capa de presentación (MVT). Gestiona las sesiones de usuario y renderiza las interfaces interactivas consumiendo servicios del backend.
+* **Frontend (Django):** Encargado de la capa de presentación (MVT). Gestiona las sesiones de usuario y renderiza las interfaces interactivas consumiendo servicios del backend.
+* **Backend (Flask):** Actúa como el motor lógico y de persistencia. Implementa las estructuras de datos abstractas y genera reportes dinámicos utilizando Graphviz.
 
-Backend (Flask): Actúa como el motor lógico y de persistencia. Implementa las estructuras de datos abstractas y genera reportes dinámicos utilizando Graphviz.
+---
 
-Tecnologías Utilizadas
-Lenguaje: Python 3.x
+## Tecnologías Utilizadas
+* **Lenguaje:** Python 3.x
+* **Web Frameworks:** Django (Frontend) & Flask (Backend)
+* **Estructuras de Datos:** Matriz Dispersa (Listas Ortogonales), Pilas (Lógica de horarios).
+* **Reportes:** Graphviz (DOT), Chart.js (Visualización), html2pdf.js (Exportación).
+* **Persistencia:** XML (Base de datos basada en archivos).
 
-Web Frameworks: Django (Frontend) & Flask (Backend)
+---
 
-Estructuras de Datos: Matriz Dispersa (Listas Ortogonales), Pilas (Lógica de horarios).
-
-Reportes: Graphviz (DOT), Chart.js (Visualización), html2pdf.js (Exportación).
-
-Persistencia: XML (Base de datos basada en archivos).
-
-Estructura del Proyecto
-Plaintext
+## Estructura del Proyecto
+```text
 AcadNet/
 ├── backend/ (Flask API)
 │   ├── estructuras/
@@ -43,7 +47,6 @@ AcadNet/
 │       ├── css/                  # Estilos institucionales
 │       └── js/                   # Scripts de interactividad
 └── manage.py
-
 Lógica de Negocio y Estructuras
 1. Matriz Dispersa (Calificaciones)
 Se implementó una Matriz Dispersa para gestionar las notas. A diferencia de una matriz tradicional, esta solo reserva memoria para los datos existentes (intersección Alumno/Actividad), utilizando nodos con punteros cuádruples (arriba, abajo, izquierda, derecha) y cabeceras de filas y columnas ordenadas.
@@ -73,20 +76,18 @@ Graphviz instalado en el sistema operativo (agregado al PATH).
 Configuración del Backend (Flask)
 Navegar a la carpeta backend/.
 
-Instalar dependencias: pip install flask flask-cors.
+Instalar dependencias: pip install flask flask-cors
 
-Ejecutar: python app.py.
-
-El servidor correrá en http://127.0.0.1:5000.
+Ejecutar el servidor: python app.py
+El servidor correrá en http://127.0.0.1:5000
 
 Configuración del Frontend (Django)
 Navegar a la carpeta raíz del proyecto.
 
-Instalar dependencias: pip install django requests.
+Instalar dependencias: pip install django requests
 
-Ejecutar: python manage.py runserver.
-
-El portal estará disponible en http://127.0.0.1:8000.
+Ejecutar el portal: python manage.py runserver
+El portal estará disponible en http://127.0.0.1:8000
 
 Uso del Sistema
 Carga Inicial: El Administrador debe cargar el archivo de configuración XML para poblar la base de datos de cursos y usuarios.
