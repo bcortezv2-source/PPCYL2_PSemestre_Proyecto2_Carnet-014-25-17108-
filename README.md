@@ -1,97 +1,82 @@
-Aquí tienes el documento unificado, formateado profesionalmente con Markdown y sin un solo emoji, listo para copiar y pegar en tu repositorio:
+AcadNet - Sistema de Gestión Académica
+INTEGRANTES:
 
-Markdown
-# AcadNet - Sistema de Gestión Académica
+Brayan Alexander Alfonso Cortez Vicente - 014-25-17108
 
-**INTEGRANTES:**
-* Brayan Alexander Alfonso Cortez Vicente - 014-25-17108
-* Antonhy Bladimir Rodriguez Caceres - 014-25-27
-* Kevin Alexander Lopez Escobar - 014-25-8237
-* Erwin Alexander Acajabon Gomez - 014-25-6753
+Antonhy Bladimir Rodriguez Caceres - 014-25-27
 
-AcadNet es una plataforma integral de gestión académica diseñada bajo una arquitectura desacoplada de microservicios. El sistema permite la administración de cursos, estudiantes y catedráticos, utilizando estructuras de datos avanzadas (Matriz Dispersa) para el manejo eficiente de calificaciones y reportes en tiempo real.
+Kevin Alexander Lopez Escobar - 014-25-8237
 
----
+Erwin Alexander Acajabon Gomez - 014-25-6753
 
-## Arquitectura del Sistema
-El proyecto se divide en dos componentes principales que se comunican a través de una API REST:
+AcadNet es una plataforma de gestión académica diseñada bajo una arquitectura de microservicios. El sistema utiliza estructuras de datos avanzadas como Matrices Dispersas Ortogonales y Pilas para el manejo eficiente de registros académicos, calificaciones y validación de horarios en tiempo real.
 
-* **Frontend (Django):** Encargado de la capa de presentación (MVT). Gestiona las sesiones de usuario y renderiza las interfaces interactivas consumiendo servicios del backend.
-* **Backend (Flask):** Actúa como el motor lógico y de persistencia. Implementa las estructuras de datos abstractas y genera reportes dinámicos utilizando Graphviz.
+Arquitectura de Contenedores
+El sistema se despliega mediante Docker Compose y se divide en dos contenedores independientes que garantizan el aislamiento de procesos:
 
----
+acadnet-frontend (Django):
 
-## Tecnologías Utilizadas
-* **Lenguaje:** Python 3.x
-* **Web Frameworks:** Django (Frontend) & Flask (Backend)
-* **Estructuras de Datos:** Matriz Dispersa (Listas Ortogonales), Pilas (Lógica de horarios).
-* **Reportes:** Graphviz (DOT), Chart.js (Visualización), html2pdf.js (Exportación).
-* **Persistencia:** XML (Base de datos basada en archivos).
+Puerto: 8000
 
----
+Función: Capa de presentación y gestión de sesiones. Actúa como cliente de la API, consumiendo los recursos del backend y renderizando las plantillas de usuario.
 
-## Estructura del Proyecto
-```text
-AcadNet/
-├── backend/ (Flask API)
-│   ├── estructuras/
-│   │   └── matriz_dispersa.py    # Implementación de Listas Ortogonales
-│   ├── registros/                # Persistencia XML (Bóveda)
-│   ├── app.py                    # Motor principal y Endpoints
-│   └── reporte.js                # Lógica de exportación compartida
-├── frontend/ (Django App)
-│   ├── portal/
-│   │   ├── templates/            # Dashboards (Admin, Tutor, Estudiante)
-│   │   └── views.py              # Consumo de API y lógica de plantillas
-│   └── static/
-│       ├── css/                  # Estilos institucionales
-│       └── js/                   # Scripts de interactividad
-└── manage.py
-Lógica de Negocio y Estructuras
-1. Matriz Dispersa (Calificaciones)
-Se implementó una Matriz Dispersa para gestionar las notas. A diferencia de una matriz tradicional, esta solo reserva memoria para los datos existentes (intersección Alumno/Actividad), utilizando nodos con punteros cuádruples (arriba, abajo, izquierda, derecha) y cabeceras de filas y columnas ordenadas.
+acadnet-backend (Flask):
 
-2. Reglas de Integridad Académica
-Límite de 100 puntos: El sistema valida que la sumatoria de actividades por curso no exceda los 100 puntos.
+Puerto: 5000
 
-Upsert Automático: Si se carga una nota para una actividad y carnet ya existentes, el sistema actualiza el valor en lugar de duplicar el nodo.
+Función: Motor lógico y de persistencia. Contiene la implementación de la Matriz Dispersa, procesa los archivos XML y genera reportes gráficos mediante Graphviz.
 
-Validación de Horarios: Uso de una Pila para procesar horarios XML y detectar colisiones mediante comparaciones de intervalos de tiempo.
+Catálogo de Endpoints (Backend API)
+La comunicación entre componentes se realiza a través de las siguientes rutas de la API REST:
 
-Módulos de Reportes
-El sistema genera tres tipos de reportes visuales de alta fidelidad:
+Autenticación y Usuarios
+POST /login: Verifica las credenciales de acceso y retorna el rol del usuario (Administrador, Tutor o Estudiante).
 
-Administrador: Mosaico organizado de 3 columnas que muestra el rendimiento general por curso y estadísticas de aprobación/reprobación.
+GET /ver_usuarios: Retorna el listado completo de tutores y estudiantes registrados en el sistema.
 
-Tutor: Matriz estructurada (Tabla) que cruza alumnos vs actividades, incluyendo promedios dinámicos y exportación a PDF.
+Carga de Información (Persistencia XML)
+POST /cargar_configuracion: Recibe un archivo XML para poblar la base de datos de cursos, usuarios y asignaciones iniciales.
 
-Estudiante: Boleta de calificaciones oficial con desglose detallado de actividades y semáforo de aprobación.
+POST /cargar_horarios?tutor_id={id}: Procesa horarios mediante una estructura de Pila y valida colisiones de tiempo para un tutor específico.
 
-Instalación y Configuración
-Prerrequisitos
-Python 3.10+
+POST /ingresar_notas?tutor_id={id}: Inserta o actualiza calificaciones en la Matriz Dispersa, validando el límite de 100 puntos por curso.
 
-Graphviz instalado en el sistema operativo (agregado al PATH).
+Consultas de Datos
+GET /notas_estudiante/{carnet}: Recupera todas las calificaciones asociadas a un estudiante desde la Matriz Dispersa.
 
-Configuración del Backend (Flask)
-Navegar a la carpeta backend/.
+GET /horarios_tutor/{tutor_id}: Retorna los horarios asignados a un tutor específico.
 
-Instalar dependencias: pip install flask flask-cors
+GET /horarios_estudiante/{estudiante_id}: Retorna los horarios consolidados de los cursos en los que el estudiante está inscrito.
 
-Ejecutar el servidor: python app.py
-El servidor correrá en http://127.0.0.1:5000
+GET /cursos_tutor/{tutor_id}: Lista los códigos y nombres de los cursos asignados a un tutor.
 
-Configuración del Frontend (Django)
-Navegar a la carpeta raíz del proyecto.
+Reportes y Gráficas
+GET /reporte_admin_general: Genera un mosaico en Graphviz con el rendimiento general de todos los cursos.
 
-Instalar dependencias: pip install django requests
+GET /reporte_tutor_materia/{tutor_id}: Genera una tabla comparativa de estudiantes vs actividades para los cursos del tutor.
 
-Ejecutar el portal: python manage.py runserver
-El portal estará disponible en http://127.0.0.1:8000
+GET /reporte_estudiante_notas/{carnet}: Genera la boleta de calificaciones oficial en formato visual.
 
-Uso del Sistema
-Carga Inicial: El Administrador debe cargar el archivo de configuración XML para poblar la base de datos de cursos y usuarios.
+GET /datos_graficas_tutor/{tutor_id}: Retorna datos estructurados en JSON para la generación de gráficas estadísticas en el frontend (Chart.js).
 
-Gestión de Tutor: El tutor puede cargar notas y horarios mediante XML. El sistema validará automáticamente las reglas de 100 puntos y colisiones horarias.
+GET /get_reporte/{nombre_archivo}: Permite la descarga y visualización de los archivos PNG generados por Graphviz.
 
-Consulta: Todos los usuarios pueden visualizar y descargar sus reportes en formato PDF desde la pestaña "Reportes".
+Lógica de Estructuras de Datos
+Matriz Dispersa Ortogonal
+Se utiliza para la gestión de calificaciones. La implementación se basa en nodos con punteros en cuatro direcciones, permitiendo el acceso por filas (cursos) y columnas (estudiantes) de forma eficiente. Esta estructura optimiza la memoria al no almacenar celdas vacías.
+
+Gestión de Horarios con Pilas
+La carga de horarios utiliza una estructura de Pila para procesar los nodos del XML. Durante el desapilado, el sistema ejecuta un algoritmo de detección de colisiones comparando los intervalos de tiempo (Hora Inicio y Hora Fin) contra los registros ya existentes en la base de datos.
+
+Configuración del Entorno
+Despliegue con Docker
+Para levantar la infraestructura completa en AWS o entorno local:
+
+Bash
+sudo docker compose up -d --build
+Acceso al Sistema
+Portal Web: http://18.222.231.151:8000
+
+API Documentation: http://18.222.231.151:5000/
+
+Documentación técnica para el Proyecto Final de Programación.

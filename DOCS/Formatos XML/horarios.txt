@@ -1,0 +1,8 @@
+<horarios>
+   <curso codigo="0771">
+       Clase de Introducción. HorarioI: 07:00 HorarioF: 09:00
+   </curso>
+   <curso codigo="0772">
+       Laboratorio de Estructuras. HorarioI: 10:00 HorarioF: 12:00
+   </curso>
+</horarios>
